@@ -1,0 +1,958 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    accent-color: var(--accent-forge);
+
+    --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Brilliant CrateForge design tokens */
+    --surface-chassis: #050506;
+    --surface-sidebar: #0a0a0c;
+    --surface-panel: #0c0d0f;
+    --surface-card: #0e0f11;
+    --surface-elevated: #111214;
+    --surface-field: #141518;
+    --surface-interactive: #24262b;
+    --border-hairline: rgba(255, 255, 255, 0.06);
+    --border-highlight: rgba(63, 224, 240, 0.35);
+
+    --accent-forge: #3fe0f0;
+    --accent-midnight: #1e3a8a;
+    --accent-cyan: #3fe0f0;
+    --accent-emerald: #3fe0f0;
+    --accent-amber: #f5b841;
+    --accent-rose: #f0506e;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #050506;
+    color: #ffffff;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    cursor: default;
+  }
+
+  input:not(:disabled):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
+  textarea:not(:disabled),
+  [contenteditable="true"] {
+    cursor: text;
+  }
+
+  button:not(:disabled),
+  button:not(:disabled) *,
+  [role="button"]:not([aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]) *,
+  select:not(:disabled),
+  summary,
+  label,
+  label *,
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  button:disabled *,
+  select:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  button,
+  label,
+  select,
+  nav,
+  aside,
+  header,
+  footer,
+  thead,
+  .tidal-index-swap,
+  .tidal-art-tile,
+  .hw-btn {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  ::selection {
+    background-color: rgba(63, 224, 240, 0.28);
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tidal-canvas-glow {
+  background-color: #050506;
+}
+
+/* Brilliant hero washes: deep steel (library / crate) and deep teal (streaming) fading to chassis at 45% */
+.tidal-hero-wash {
+  background: linear-gradient(180deg, #101418 0px, #050506 340px);
+}
+
+.cf-hero-wash-steel {
+  background: linear-gradient(180deg, #0e1a22 0px, #050506 340px);
+}
+
+.cf-hero-wash-teal {
+  background: #050506;
+}
+
+.tidal-art-tile {
+  border: none;
+  box-shadow: none;
+}
+
+/* Brilliant 0.5px hairline rings (render as true hairlines on Retina displays) */
+.cf-ring {
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+
+.cf-ring-strong {
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.16), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+}
+
+.cf-ring-soft {
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.07), inset 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+}
+
+.cf-ring-faint {
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.06), inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+}
+
+/* Brilliant section eyebrow label */
+.cf-label {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Primary white pill & secondary ring pill buttons */
+.cf-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #050506;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.23;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.cf-btn-primary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.cf-btn-primary:disabled {
+  opacity: 0.45;
+}
+
+.cf-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.23;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.16), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.cf-btn-pill:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cf-btn-pill:disabled {
+  opacity: 0.45;
+}
+
+.cf-btn-rect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  transition: background-color 150ms ease;
+}
+
+.cf-btn-rect:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Form fields */
+.cf-field {
+  background: #141518;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  color: #ffffff;
+  transition: border-color 150ms ease;
+}
+
+.cf-field::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.cf-field:focus {
+  outline: none;
+  border-color: rgba(63, 224, 240, 0.6);
+}
+
+/* Toggle switch (28x16) */
+.cf-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color 150ms ease;
+}
+
+.cf-switch::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.cf-switch[data-on="true"] {
+  background: #3fe0f0;
+}
+
+.cf-switch[data-on="true"]::after {
+  transform: translateX(12px);
+  background: #050506;
+}
+
+.cf-switch:focus-visible,
+.cf-switch-input:focus-visible + .cf-switch {
+  outline: 2px solid #3fe0f0;
+  outline-offset: 3px;
+}
+
+.cf-switch-input:disabled + .cf-switch {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Audio Vetter pill switch (32x18) */
+.cf-switch.cf-switch-lg {
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cf-switch.cf-switch-lg::after {
+  width: 14px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.cf-switch.cf-switch-lg[data-on="true"] {
+  background: #3fe0f0;
+}
+
+.cf-switch.cf-switch-lg[data-on="true"]::after {
+  transform: translateX(14px);
+  background: #050506;
+}
+
+/* Zero-shift TIDAL # track index-to-play/checkbox swap on row hover or focus */
+.tidal-index-swap {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tidal-index-swap > * {
+  grid-area: 1 / 1;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.tidal-index-num {
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tidal-index-action {
+  inline-size: 1rem;
+  block-size: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+tr:hover .tidal-index-num,
+tr:focus-within .tidal-index-num,
+.tidal-index-swap:hover .tidal-index-num,
+.tidal-index-swap[data-active="true"] .tidal-index-num {
+  opacity: 0;
+}
+
+tr:hover .tidal-index-action,
+tr:focus-within .tidal-index-action,
+.tidal-index-swap:hover .tidal-index-action,
+.tidal-index-swap[data-active="true"] .tidal-index-action {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Native <dialog> scroll containment & top-layer drawer rules */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+/* Custom scrollbars visible across the app, monochrome at rest (>= 3:1 vs #000000 track) and Ice-Blue on thumb hover */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+*:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.32) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.36);
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3fe0f0 !important;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+dialog.tag-review-drawer[open] {
+  display: flex;
+  flex-direction: column;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  margin-block: 0;
+  max-block-size: 100dvh;
+  block-size: 100dvh;
+  inline-size: min(440px, 94vw);
+  background: #0a0a0c;
+  color: #ffffff;
+  border: none;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0;
+}
+
+dialog.cf-modal[open] {
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  max-block-size: min(88dvh, 720px);
+  inline-size: min(640px, calc(100vw - 2rem));
+  background: #0c0d0f;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 0;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+}
+
+.cf-checkbox {
+  accent-color: #3fe0f0;
+  inline-size: 1rem;
+  aspect-ratio: 1;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.cf-checkbox:focus-visible {
+  outline: 2px solid #3fe0f0;
+  outline-offset: 2px;
+}
+
+.cf-checkbox:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Audio Vetter native <input type="checkbox" switch> & range slider */
+.cf-native-switch {
+  accent-color: #3fe0f0;
+  margin: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cf-native-switch:focus-visible {
+  outline: 2px solid #3fe0f0;
+  outline-offset: 3px;
+}
+
+.cf-native-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cf-clarity-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  border: 0;
+  block-size: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+  --slider-track-size: 4px;
+  --slider-thumb-size: 12px;
+  --slider-track-color: rgba(255, 255, 255, 0.12);
+  --slider-fill-color: #3fe0f0;
+  --slider-thumb-color: #ffffff;
+  --slider-progress: calc(
+    progress(var(--control-value, 85), var(--attr-min, 50), var(--attr-max, 99)) * 100%
+  );
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  .cf-clarity-slider {
+    --slider-progress: calc(
+      (var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%
+    );
+  }
+}
+
+.cf-clarity-slider::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-color) 0%,
+    var(--slider-fill-color) var(--slider-progress, 0%),
+    var(--slider-track-color) var(--slider-progress, 0%),
+    var(--slider-track-color) 100%
+  );
+}
+
+.cf-clarity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 0;
+  border-radius: 9999px;
+  background: var(--slider-thumb-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.cf-clarity-slider:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px rgba(63, 224, 240, 0.55);
+}
+
+.cf-clarity-slider::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border-radius: 9999px;
+  background: var(--slider-track-color);
+  border: none;
+}
+
+.cf-clarity-slider::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: 9999px;
+  background: var(--slider-fill-color);
+}
+
+.cf-clarity-slider::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 0;
+  border-radius: 9999px;
+  background: var(--slider-thumb-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.cf-clarity-slider:hover:not(:disabled)::-moz-range-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px rgba(63, 224, 240, 0.55);
+}
+
+.cf-clarity-slider:focus-visible {
+  outline: 2px solid #3fe0f0;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.cf-clarity-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Audio Vetter native <progress> bar (3px Brilliant hairline track) */
+.cf-vetter-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: 3px;
+  border: 0 solid;
+  border-radius: 2px;
+  overflow: clip;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cf-vetter-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.cf-vetter-progress::-webkit-progress-value {
+  background: #3fe0f0;
+  border-radius: 2px;
+  transition: inline-size 300ms ease;
+}
+
+.cf-vetter-progress::-moz-progress-bar {
+  background: #3fe0f0;
+  border-radius: 2px;
+  transition: inline-size 300ms ease;
+}
+
+.cf-toast {
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-toast,
+  .cf-switch,
+  .cf-switch::after {
+    transition: none;
+  }
+
+  .cf-vetter-progress::-webkit-progress-value {
+    transition: none;
+  }
+
+  .cf-vetter-progress::-moz-progress-bar {
+    transition: none;
+  }
+}
+
+/* Responsive Data Table container & sticky headers */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  padding-block-end: 0.75rem;
+  scroll-padding-block-end: 5.5rem;
+}
+
+.table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+  inline-size: 100%;
+  --label-1: "Track";
+  --label-2: "Genre";
+  --label-3: "BPM";
+  --label-4: "Key";
+  --label-5: "Energy";
+  --label-6: "Source";
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.table-wrapper tbody tr,
+.table-wrapper tbody th {
+  transition: background-color 150ms ease;
+}
+
+.table-wrapper tbody th {
+  background: transparent;
+}
+
+.table-wrapper tbody tr:hover th {
+  background: transparent;
+}
+
+.table-wrapper tbody tr:not(:last-child) td,
+.table-wrapper tbody tr:not(:last-child) th {
+  border-block-end: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Keep table rows as single rows at narrow widths; the wrapper scrolls horizontally. */
+.table-wrapper table {
+  min-inline-size: 760px;
+}
+
+.vetter-queue-table {
+  padding-block-end: 0;
+}
+
+.vetter-queue-table thead th {
+  background: #050506;
+}
+
+.vetter-queue-table tbody tr td {
+  border-block-end: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hw-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.hw-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Progressive enhancement fallback when native accent-color is unsupported */
+@supports not (accent-color: #3fe0f0) {
+  input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    flex-shrink: 0;
+    border-radius: 0.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: var(--surface-panel);
+    vertical-align: middle;
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: #3fe0f0;
+    border-color: #3fe0f0;
+  }
+
+  input[type="checkbox"]:checked::before {
+    content: "";
+    inline-size: 0.35rem;
+    block-size: 0.55rem;
+    margin-block-end: 0.08rem;
+    border-inline-end: 2px solid #000000;
+    border-block-end: 2px solid #000000;
+    transform: rotate(45deg);
+  }
+
+  input[type="checkbox"]:focus-visible {
+    outline: 2px solid #3fe0f0;
+    outline-offset: 2px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    block-size: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--surface-interactive);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    margin-block-start: -0.3125rem;
+    border-radius: 9999px;
+    background-color: #3fe0f0;
+    border: 2px solid #000000;
+  }
+
+  input[type="range"]::-moz-range-track {
+    block-size: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--surface-interactive);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  input[type="range"]::-moz-range-progress {
+    block-size: 0.375rem;
+    border-radius: 9999px;
+    background-color: #3fe0f0;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    border-radius: 9999px;
+    background-color: #3fe0f0;
+    border: 2px solid #000000;
+  }
+
+  progress {
+    -webkit-appearance: none;
+    appearance: none;
+    block-size: 0.375rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    background-color: var(--surface-interactive);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  progress::-webkit-progress-bar {
+    background-color: var(--surface-interactive);
+    border-radius: 9999px;
+  }
+
+  progress::-webkit-progress-value {
+    background-color: #3fe0f0;
+    border-radius: 9999px;
+  }
+
+  progress::-moz-progress-bar {
+    background-color: #3fe0f0;
+    border-radius: 9999px;
+  }
+}
+
+/* Windows / OS High Contrast fallback using CSS system colors */
+@media (forced-colors: active) {
+  :root {
+    accent-color: Highlight;
+  }
+
+  body {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .tidal-canvas-glow {
+    background-image: none;
+  }
+
+  .tidal-hero-wash {
+    background: none;
+  }
+
+  .tidal-art-tile {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  ::selection {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  * {
+    scrollbar-color: ButtonText Canvas;
+  }
+
+  *:hover {
+    scrollbar-color: Highlight Canvas;
+  }
+
+  dialog::backdrop {
+    background: Canvas;
+    opacity: 0.75;
+  }
+
+  dialog.tag-review-drawer[open],
+  dialog.cf-modal[open] {
+    background: Canvas;
+    color: CanvasText;
+    border: 2px solid CanvasText;
+  }
+
+  .table-wrapper tbody th,
+  .table-wrapper tbody tr:hover th {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .table-wrapper tbody tr:not(:last-child) td,
+  .table-wrapper tbody tr:not(:last-child) th,
+  .table-wrapper tr {
+    border-color: CanvasText;
+  }
+
+  .hw-btn {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background-color: Canvas;
+  }
+
+  .hw-btn:hover:not(:disabled) {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+    filter: none;
+  }
+
+  [aria-current="page"],
+  [aria-selected="true"],
+  [aria-pressed="true"] {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  input[type="checkbox"]:checked::before {
+    border-color: HighlightText;
+  }
+
+  .cf-clarity-slider {
+    --slider-track-color: CanvasText;
+    --slider-fill-color: Highlight;
+    --slider-thumb-color: Highlight;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    background-color: Highlight;
+    border-color: ButtonText;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    background-color: Highlight;
+    border-color: ButtonText;
+  }
+
+  progress {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+
+  progress::-webkit-progress-value {
+    background-color: Highlight;
+  }
+
+  progress::-moz-progress-bar {
+    background-color: Highlight;
+  }
+
+  .cf-switch,
+  .cf-switch.cf-switch-lg {
+    border: 1px solid ButtonText;
+    background: Canvas;
+  }
+
+  .cf-switch::after,
+  .cf-switch.cf-switch-lg::after {
+    background: ButtonText;
+  }
+
+  .cf-switch[data-on="true"],
+  .cf-switch.cf-switch-lg[data-on="true"] {
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .cf-switch[data-on="true"]::after,
+  .cf-switch.cf-switch-lg[data-on="true"]::after {
+    background: HighlightText;
+  }
+
+  .cf-vetter-progress {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .cf-vetter-progress::-webkit-progress-value {
+    background: Highlight;
+  }
+
+  .cf-vetter-progress::-moz-progress-bar {
+    background: Highlight;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

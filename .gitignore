@@ -1,0 +1,32 @@
+# Dependencies & Virtual Environments
+node_modules/
+app/node_modules/
+engine/venv/
+
+# Build & Bundle Artifacts
+dist/
+app/dist/
+app/tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Local Databases, Runtime Configs & Backups (exclude local library & OAuth/cloud config)
+db/*.db
+db/*.db-shm
+db/*.db-wal
+db/backup_config.json
+backups/
+*.cfbackup
+
+# Python & Test Caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment & macOS System Files
+.env
+.env.*
+.DS_Store
+
+# Local Tutorial Video Pipeline & Exports
+CrateForge_Walkthrough_Tutorial.mp4
+walkthrough_video/

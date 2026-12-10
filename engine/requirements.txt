@@ -1,0 +1,14 @@
+# Core Audio Metadata & ID3v2 / Serato GEOB Tag Inspection
+mutagen>=1.47.0
+
+# Network & Environment Utilities (Supporting serato_vetter.py & CLI)
+requests>=2.31.0
+python-dotenv>=1.0.1
+rich>=13.7.0
+
+# Headless Verification & Testing
+pytest>=8.0.0
+
+# Local Audio Profanity Vetting (Speech-to-Text & Vocal Isolation)
+faster-whisper>=1.1.0
+demucs>=4.0.0
